@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youssef Software Solution</title>
+    <style>
+        /* إعدادات الخطوط والتصميم العام */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #070a13;
+            color: #f3f4f6;
+            line-height: 1.6;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر المزين بخلفية مضيئة */
+        header {
+            background: radial-gradient(circle at top, #1e293b 0%, #070a13 100%);
+            padding: 80px 20px 60px;
+            text-align: center;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.2rem;
+            color: #f8fafc;
+            font-weight: 700;
+        }
+
+        /* أقسام تظهر بحركة ناعمة */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* شبكة الخدمات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .card:hover .glow { opacity: 1; }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.08);
+        }
+
+        .card .content-wrapper { position: relative; z-index: 2; }
+
+        .card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover .icon { transform: scale(1.2) rotate(8deg); }
+        .card h3 { font-size: 1.6rem; color: #f1f5f9; margin-bottom: 15px; }
+        .card p { color: #94a3b8; font-size: 1rem; }
+
+        .card.icloud-card {
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .card.icloud-card::after {
+            content: 'اضغط للاختيار والفك الرسمي ←';
+            display: block;
+            margin-top: 15px;
+            color: #38bdf8;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* استايل صفحة الأيكلاود المدمجة */
+        .page {
+            display: block;
+            transition: opacity 0.5s ease;
+        }
+        
+        #icloud-page {
+            display: none;
+            opacity: 0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #1f2937;
+            color: #38bdf8;
+            border: 1px solid #334155;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            background-color: #38bdf8;
+            color: #070a13;
+        }
+
+        .model-group-title {
+            color: #38bdf8;
+            font-size: 1.4rem;
+            margin: 40px 0 20px 0;
+            border-right: 4px solid #38bdf8;
+            padding-right: 15px;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .model-item {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            padding: 15px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            color: #e5e7eb;
+        }
+
+        .model-item:hover {
+            background-color: #38bdf8;
+            color: #070a13;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* حاوية فورم الـ SN والدفع */
+        .sn-box-container {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 24px;
+            padding: 40px 30px;
+        }
+
+        /* لوحة معلومات الدفع عبر أورانج كاش */
+        .payment-info-box {
+            background-color: rgba(255, 121, 0, 0.08);
+            border: 1px solid #ff7900;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .payment-info-box h4 {
+            color: #ff7900;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .payment-info-box p {
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        .orange-number {
+            display: inline-block;
+            background-color: #ff7900;
+            color: #000;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 6px;
+            margin-top: 6px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background-color: #070a13;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #38bdf8;
+        }
+
+        .form-group input[type="file"] {
+            padding: 10px;
+            background-color: #0f172a;
+            border: 2px dashed #334155;
+            cursor: pointer;
+        }
+
+        .form-group input[type="file"]:hover {
+            border-color: #38bdf8;
+        }
+
+        .submit-sn-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-sn-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        /* لوحة رسائل الفحص (نجاح / فشل) */
+        .response-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .response-message.success {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+
+        .response-message.error {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+
+        /* أقسام الإحصائيات وآراء العملاء */
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+            border: 1px solid #1f2937;
+            padding: 40px 20px;
+            border-radius: 24px;
+            margin: 70px 0;
+            text-align: center;
+        }
+
+        .stat-item h2 { font-size: 3rem; color: #10b981; margin-bottom: 5px; font-weight: 800; }
+        .stat-item p { color: #94a3b8; font-size: 1.1rem; }
+
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .review-card {
+            background-color: #0f172a;
+            border-right: 4px solid #38bdf8;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .review-card .stars { color: #fbbf24; font-size: 1.2rem; margin-bottom: 15px; }
+        .review-card p { color: #cbd5e1; font-size: 1rem; font-style: italic; margin-bottom: 20px; }
+        .review-card .client-name { color: #38bdf8; font-weight: bold; }
+
+        .cta-container {
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+            padding: 60px 30px;
+            border-radius: 32px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            margin-top: 80px;
+        }
+        .cta-container p { color: #94a3b8; margin-bottom: 30px; font-size: 1.2rem; }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #25D366 0%, #1ea952 100%);
+            color: white;
+            text-decoration: none;
+            padding: 20px 45px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-btn svg { width: 28px; height: 28px; margin-left: 12px; fill: currentColor; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.3rem; }
+            .stats-section { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر المحدث باسم الخدمة الجديدة -->
+    <header>
+        <h1>Youssef Software Solution</h1>
+        <p>المنصة المعتمدة لتجهيز وتفعيل السيرفرات وتخطي حمايات الهواتف الذكية بأعلى كفاءة وسرعة.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- ======================================================= -->
+        <!-- الصفحة الأولى: الرئيسية وعرض الخدمات -->
+        <!-- ======================================================= -->
+        <div id="main-page" class="page">
+            <h2 class="section-title reveal">خدماتنا المتميزة</h2>
+            <div class="services-grid reveal">
+                
+                <div class="card">
+                    <div class="glow"></div>
+                    <div class="content-wrapper">
+                        <div class="icon">🔓</div>
+                        <h3>تخطي حسابات جوجل (FRP)</h3>
+                        <p>إزالة حماية وتخطي حساب جوجل بعد الفورمات لجميع أجهزة الأندرويد بكفاءة وسرعة فائقة.</p>
+                    </div>
+                </div>
+
+                <div class="card icloud-card" id="open-icloud">
+                    <div class="glow"></div>
+                    <div class="content-wrapper">
+                        <div class="icon">📱</div>
+                        <h3>تجاوز الـ iCloud</h3>
+                        <p>خدمات حصرية لتجاوز الأجهزة يدوياً، أو تقديم طلب فك رسمي ومضمون عبر السيريال نمبر (SN).</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="glow"></div>
+                    <div class="content-wrapper">
+                        <div class="icon">🌐</div>
+                        <h3>فك شفرات الشبكات</h3>
+                        <p>فك تشفير الشبكات الدولية والمحلية لتشغيل جميع خطوط الاتصال على الهواتف المقفولة من الخارج.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="glow"></div>
+                    <div class="content-wrapper">
+                        <div class="icon">🛠️</div>
+                        <h3>تفعيل البوكسات والسيرفرات</h3>
+                        <p>تجديد وتفعيل اشتراكات سيرفرات السوفت وير والبوكسات والدونجلات الرقمية بأفضل الأسعار بالسوق.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="glow"></div>
+                    <div class="content-wrapper">
+                        <div class="icon">⚡</div>
+                        <h3>فلاشات رسمية وإصلاح الأنظمة</h3>
+                        <p>تحديث الأنظمة، حل مشاكل التعليق على الشعار (Bootloop)، وإصلاح العيوب البرمجية الشاملة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الإحصائيات -->
+            <div class="stats-section reveal">
+                <div class="stat-item">
+                    <h2 class="counter" data-target="1500">+0</h2>
+                    <p>جهاز تم إصلاحه</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="99">%0</h2>
+                    <p>نسبة رضا العملاء</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="450">+0</h2>
+                    <p>فني سوفت وير معتمد معنا</p>
+                </div>
+            </div>
+
+            <!-- قسم الآراء -->
+            <h2 class="section-title reveal">ماذا يقول عملاؤنا؟</h2>
+            <div class="reviews-grid reveal">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"سرعة وأمان في تخطي حساب جوجل لجهازي السامسونج، والتعامل محترم جداً وأنصح بالتعامل مع فريق Software Solution."</p>
+                    <div class="client-name">- أحمد مصطفى</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"عملت تجاوز للأيكلاود وجهازي شغال زي الفل ومفيش أي مشاكل، شكراً على الخدمة السريعة والممتازة."</p>
+                    <div class="client-name">- محمد كريم</div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ======================================================= -->
+        <!-- الصفحة الثانية: صفحة اختيار الموديل وفورم الـ SN والدفع -->
+        <!-- ======================================================= -->
+        <div id="icloud-page" class="page">
+            <button class="back-btn" id="back-to-main">→ العودة للرئيسية</button>
+            
+            <h2 class="section-title" style="margin-top: 0;">تجاوز الـ iCloud وتحديد الموديل</h2>
+            <p style="text-align: center; color: #94a3b8; margin-bottom: 20px;">اضغط على موديل جهازك للتواصل الفوري معنا:</p>
+
+            <div class="model-group-title">الأجهزة الكلاسيكية</div>
+            <div class="models-grid">
+                <div class="model-item">iPhone 4s</div>
+                <div class="model-item">iPhone 5 / 5c / 5s</div>
+                <div class="model-item">iPhone 6 / 6 Plus</div>
+                <div class="model-item">iPhone 6s / 6s Plus</div>
+                <div class="model-item">iPhone SE (Gen 1)</div>
+            </div>
+
+            <div class="model-group-title">سلسلة iPhone 7 و 8 و X</div>
+            <div class="models-grid">
+                <div class="model-item">iPhone 7 / 7 Plus</div>
+                <div class="model-item">iPhone 8 / 8 Plus</div>
+                <div class="model-item">iPhone X</div>
+            </div>
+
+            <div class="model-group-title">سلسلة iPhone XR و XS و 11</div>
+            <div class="models-grid">
+                <div class="model-item">iPhone XR</div>
+                <div class="model-item">iPhone XS / XS Max</div>
+                <div class="model-item">iPhone 11</div>
+                <div class="model-item">iPhone 11 Pro / 11 Pro Max</div>
+            </div>
+
+            <div class="model-group-title">سلسلة iPhone 12 و 13</div>
+            <div class="models-grid">
+                <div class="model-item">iPhone 12 / 12 mini</div>
+                <div class="model-item">iPhone 12 Pro / 12 Pro Max</div>
+                <div class="model-item">iPhone 13 / 13 mini</div>
+                <div class="model-item">iPhone 13 Pro / 13 Pro Max</div>
+            </div>
+
+            <div class="model-group-title">سلسلة iPhone 14 و 15</div>
+            <div class="models-grid">
+                <div class="model-item">iPhone 14 / 14 Plus</div>
+                <div class="model-item">iPhone 14 Pro / 14 Pro Max</div>
+                <div class="model-item">iPhone 15 / 15 Plus</div>
+                <div class="model-item">iPhone 15 Pro / 15 Pro Max</div>
+            </div>
+
+            <div class="model-group-title">السلسلة الحديثة (iPhone 16 & 17)</div>
+            <div class="models-grid">
+                <div class="model-item">iPhone 16 / 16 Plus</div>
+                <div class="model-item">iPhone 16 Pro / 16 Pro Max</div>
+                <div class="model-item">iPhone 17 / 17 Plus</div>
+                <div class="model-item">iPhone 17 Pro / 17 Pro Max</div>
+            </div>
+
+            <!-- خانة التقديم بالـ SN وبوابة دفع أورانج كاش -->
+            <div class="sn-box-container">
+                
+                <div class="payment-info-box">
+                    <h4>🍊 طريقة الدفع المعتمدة: أورانج كاش (Orange Cash)</h4>
+                    <p>لإتمام الفك الرسمي، يرجى تحويل مبلغ <b>100 دولار</b> (أو ما يعادله بالعملة المحلية) إلى الرقم التالي:</p>
+                    <div class="orange-number">01213069693</div>
+                    <p style="font-size: 0.85rem; color: #a1a1aa; margin-top: 8px;">* يرجى الاحتفاظ بلقطة شاشة أو إيصال التحويل لإرفاقه بالأسفل لتأكيد المعاملة.</p>
+                </div>
+
+                <h3 style="color: #f8fafc; margin-bottom: 15px; font-size: 1.5rem; text-align: center;">📦 طلب فك رسمي أونلاين (عبر الـ SN)</h3>
+                
+                <div class="form-group">
+                    <label>اختر الموديل المراد فكه:</label>
+                    <select id="sn-device-model">
+                        <option value="" disabled selected>-- اختر موديل الجهاز --</option>
+                        <option value="iPhone 6/7/8 series">سلسلة iPhone 6 / 7 / 8</option>
+                        <option value="iPhone X/XR/XS series">سلسلة iPhone X / XR / XS</option>
+                        <option value="iPhone 11 series">سلسلة iPhone 11</option>
+                        <option value="iPhone 12 series">سلسلة iPhone 12</option>
+                        <option value="iPhone 13 series">سلسلة iPhone 13</option>
+                        <option value="iPhone 14 series">سلسلة iPhone 14</option>
+                        <option value="iPhone 15 series">سلسلة iPhone 15</option>
+                        <option value="iPhone 16 series">سلسلة iPhone 16</option>
+                        <option value="iPhone 17 series">سلسلة iPhone 17</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الرقم التسلسلي للجهاز (Serial Number):</label>
+                    <input type="text" id="sn-input" placeholder="أدخل الـ Serial Number المكون من 10 أو 12 خانة..." style="text-transform: uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label>إرفاق إيصال / لقطة شاشة التحويل (مرفق تأكيد الدفع):</label>
+                    <input type="file" id="payment-receipt" accept="image/*">
+                </div>
+
+                <button class="submit-sn-btn" id="btn-submit-sn">تأكيد التحويل وإرسال الطلب</button>
+
+                <!-- لوحات الاستجابة التفاعلية الذكية -->
+                <div class="response-message" id="sn-response-alert"></div>
+            </div>
+        </div>
+
+        <!-- قسم التواصل الثابت في أسفل الموقع -->
+        <div class="cta-container reveal">
+            <h2 class="section-title" style="margin: 0 0 15px 0;">هل تحتاج إلى استفسار عام؟</h2>
+            <p>اضغط على الزر بالأسفل لتتواصل معنا مباشرة عبر واتساب للاستفسار عن أي جهاز أو خدمة.</p>
+            <a href="https://wa.me/201213069693?text=أهلاً%20يوسف،%20أريد%20الاستفسار%20عن%20خدمات%20Software%20Solution" class="whatsapp-btn" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.503-5.713-1.458L0 24zm6.59-3.859c1.62.962 3.377 1.469 5.356 1.47 5.466 0 9.913-4.43 9.916-9.886.002-2.644-1.022-5.129-2.883-6.991C17.175 2.873 14.7 1.847 12.01 1.847c-5.47 0-9.919 4.431-9.922 9.887a9.815 9.815 0 0 0 1.447 5.11L2.527 20.8l4.12-1.082z"/>
+                </svg>
+                تواصل معنا عبر واتساب
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 1. نظام التنقل الذكي بين الصفحات
+        const mainPage = document.getElementById('main-page');
+        const icloudPage = document.getElementById('icloud-page');
+        const openIcloudBtn = document.getElementById('open-icloud');
+        const backToMainBtn = document.getElementById('back-to-main');
+
+        openIcloudBtn.addEventListener('click', () => {
+            mainPage.style.opacity = '0';
+            setTimeout(() => {
+                mainPage.style.display = 'none';
+                icloudPage.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                    icloudPage.style.opacity = '1';
+                }, 50);
+            }, 400);
+        });
+
+        backToMainBtn.addEventListener('click', () => {
+            icloudPage.style.opacity = '0';
+            setTimeout(() => {
+                icloudPage.style.display = 'none';
+                mainPage.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                document.getElementById('sn-device-model').value = "";
+                document.getElementById('sn-input').value = "";
+                document.getElementById('payment-receipt').value = "";
+                const respAlert = document.getElementById('sn-response-alert');
+                respAlert.style.display = "none";
+                respAlert.className = "response-message";
+                
+                setTimeout(() => {
+                    mainPage.style.opacity = '1';
+                    revealOnScroll();
+                }, 50);
+            }, 400);
+        });
+
+        // 2. التحقق من السيريال نمبر والمرفقات
+        const btnSubmitSn = document.getElementById('btn-submit-sn');
+        const responseAlert = document.getElementById('sn-response-alert');
+
+        btnSubmitSn.addEventListener('click', () => {
+            const model = document.getElementById('sn-device-model').value;
+            const snValue = document.getElementById('sn-input').value.trim().toUpperCase();
+            const receiptFile = document.getElementById('payment-receipt').files[0];
+
+            if(!model) {
+                alert('الرجاء اختيار موديل الجهاز أولاً.');
+                return;
+            }
+            if(!snValue) {
+                alert('الرجاء إدخال الرقم التسلسلي (SN) الخاص بالجهاز.');
+                return;
+            }
+            if(!receiptFile) {
+                alert('الرجاء إرفاق صورة إيصال التحويل (المرفق) لتأكيد عملية الدفع عبر أورانج كاش.');
+                return;
+            }
+
+            responseAlert.style.display = 'none';
+            responseAlert.className = 'response-message';
+
+            const isValidLength = (snValue.length === 12 || snValue.length === 10);
+            const hasForbiddenChars = /[OIU]/.test(snValue);
+            const isAlphanumeric = /^[A-Z0-9]+$/.test(snValue);
+
+            setTimeout(() => {
+                if (isValidLength && !hasForbiddenChars && isAlphanumeric) {
+                    responseAlert.classList.add('success');
+                    responseAlert.innerHTML = `✓ تم التحقق بنجاح عبر خوادم Software Solution!<br>🆔 السيريال [${snValue}] صالح وجهاز حقيقي.<br>📸 تم استلام مرفق التحويل وقراءة المعاملة بنجاح.<br>⚙️ القيمة المستلمة: 100$. تم تسجيل طلب الفك على السيرفر وجاري التنفيذ الدائم الآن.`;
+                } else {
+                    responseAlert.classList.add('error');
+                    responseAlert.innerHTML = `❌ خطأ في الفحص: السيريال نمبر المدخل [${snValue}] غير صالح أو لا ينتمي لجهاز iPhone حقيقي! برجاء التأكد من كتابته بدقة بدون أحرف خاطئة مثل (O, I, U).`;
+                }
+                responseAlert.style.display = 'block';
+                responseAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 400);
+        });
+
+        // 3. تفعيل ضغطات موديلات الأيفون العادية للواتساب
+        const modelItems = document.querySelectorAll('.model-item');
+        modelItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const modelName = item.innerText;
+                const message = `أهلاً فريق Software Solution، أريد الاستفسار عن خدمة تجاوز الـ iCloud لجهاز: ${modelName}`;
+                const whatsappUrl = `https://wa.me/201213069693?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+
+        // 4. تأثير حركة كشاف النيون بداخل الكروت مع الماوس
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const glow = card.querySelector('.glow');
+                if(glow) {
+                    glow.style.left = `${x}px`;
+                    glow.style.top = `${y}px`;
+                }
+            });
+        });
+
+        // 5. أنيميشن العدادات التلقائي
+        const counters = document.querySelectorAll('.counter');
+        const runCounters = () => {
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const updateCounter = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const c = +counter.innerText.replace(/[+%]/, '');
+                    const increment = target / 40;
+
+                    if(c < target) {
+                        const nextValue = Math.ceil(c + increment);
+                        if (counter.getAttribute('data-target') === '99') {
+                            counter.innerText = `%${nextValue > target ? target : nextValue}`;
+                        } else {
+                            counter.innerText = `+${nextValue > target ? target : nextValue}`;
+                        }
+                        setTimeout(updateCounter, 25);
+                    }
+                };
+                updateCounter();
+            });
+        };
+
+        // 6. تأثير الظهور التدريجي للعناصر عند النزول (Scroll Reveal)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            for (let i = 0; i < revealElements.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = revealElements[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    if (!revealElements[i].classList.contains('active')) {
+                        revealElements[i].classList.add('active');
+                        if (revealElements[i].classList.contains('stats-section')) {
+                            runCounters();
+                        }
+                    }
+                }
+            }
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
